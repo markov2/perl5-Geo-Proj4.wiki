@@ -32,6 +32,16 @@ unzip proj-datumgrid-1.5.zip
 cd /usr/local/src/proj
 ./configure  &&  make  && make install
 ldconfig
-cpan install Geo::Proj4
+
+perl -MCPAN -e shell
+cpan[1]>  look Geo::Proj4
+vi Makefile.PL
+# add: , INC      => "-I. -I/usr/local/src/proj/src"
+
+perl Makefile.PL
+make install
+exit
+
+cpan[2]> exit
 perl -e "use Geo::Proj4;"    # Works!!!
 ```
